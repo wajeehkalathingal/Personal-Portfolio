@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Wajeeh — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,900;1,400;1,900&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+
+:root{
+  --white:#f5f2ec;
+  --black:#0d0d0d;
+  --ink:#1a1a1a;
+  --mid:#888;
+  --line:#d8d3cc;
+  --accent:#c8452a;
+  --display:'Playfair Display',serif;
+  --body:'Outfit',sans-serif;
+}
+
+body{
+  background:var(--white);
+  color:var(--ink);
+  font-family:var(--body);
+  font-weight:300;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+#cur{position:fixed;width:8px;height:8px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+#cur-ring{position:fixed;width:32px;height:32px;border:1px solid var(--ink);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.3;transition:all .15s ease}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.8rem 5vw;
+}
+.nav-logo{
+  font-family:var(--display);font-size:.95rem;font-weight:900;
+  font-style:italic;text-decoration:none;color:var(--black);
+}
+.nav-right{display:flex;align-items:center;gap:2.5rem;list-style:none}
+.nav-right a{font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);text-decoration:none;transition:color .2s}
+.nav-right a:hover{color:var(--accent)}
+
+/* HERO */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:flex-end;padding:0 5vw 6vh;
+  position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+}
+.hero-eyebrow{
+  font-size:.7rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--mid);margin-bottom:1.2rem;
+  opacity:0;animation:up .6s .3s forwards;
+}
+.hero-name{
+  font-family:var(--display);font-size:clamp(5rem,13vw,14rem);
+  font-weight:900;line-height:.88;letter-spacing:-.04em;color:var(--black);
+  opacity:0;animation:up .7s .5s forwards;
+}
+.hero-name em{font-style:italic;color:var(--accent)}
+.hero-bottom{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-top:3.5rem;opacity:0;animation:up .6s .8s forwards;
+}
+.hero-tagline{font-size:1.05rem;line-height:1.65;max-width:380px;color:#555;font-weight:300}
+.hero-tagline strong{color:var(--ink);font-weight:500}
+.hero-scroll{display:flex;flex-direction:column;align-items:center;gap:.6rem;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mid)}
+.scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,var(--accent),transparent);animation:sp 2s infinite}
+@keyframes sp{0%,100%{opacity:.4}50%{opacity:1}}
+.hero-bg-num{
+  position:absolute;right:-2vw;top:50%;transform:translateY(-50%);
+  font-family:var(--display);font-size:clamp(20rem,40vw,55rem);font-weight:900;
+  font-style:italic;color:transparent;-webkit-text-stroke:1px rgba(0,0,0,0.04);
+  line-height:1;pointer-events:none;user-select:none;letter-spacing:-.06em;
+}
+
+/* SECTIONS */
+.section{padding:8rem 5vw;border-bottom:1px solid var(--line)}
+.sec-label{font-size:.65rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:3rem;display:flex;align-items:center;gap:1rem}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--line);max-width:80px}
+h2{font-family:var(--display);font-size:clamp(2.4rem,5vw,5rem);font-weight:900;letter-spacing:-.04em;line-height:1;margin-bottom:4rem}
+h2 em{font-style:italic;color:var(--accent)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;align-items:start}
+.about-text p{font-size:1.08rem;line-height:1.9;color:#444;margin-bottom:1.5rem}
+.about-text p strong{color:var(--ink);font-weight:500}
+.facts{border-top:1px solid var(--line);margin-top:3rem}
+.fact-row{display:flex;justify-content:space-between;padding:.9rem 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.fact-row .fk{font-size:.65rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.fact-row .fv{color:var(--ink)}
+.about-numbers{display:flex;flex-direction:column;gap:2px}
+.big-num{background:var(--ink);color:var(--white);padding:2.5rem;display:flex;flex-direction:column;gap:.5rem;transition:background .25s;cursor:default}
+.big-num:hover{background:var(--accent)}
+.big-num .n{font-family:var(--display);font-size:4.5rem;font-weight:900;line-height:1}
+.big-num .nl{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;opacity:.6}
+
+/* ROLES */
+#roles{background:var(--ink);color:var(--white)}
+#roles .sec-label{color:#c8452a}
+#roles h2{color:var(--white)}
+#roles h2 em{color:var(--accent)}
+#roles .sec-label::after{background:#2a2a2a}
+.roles-list{display:flex;flex-direction:column}
+.role-row{
+  display:grid;grid-template-columns:3rem 1fr auto;gap:2rem;align-items:start;
+  padding:2.2rem 0;border-bottom:1px solid #222;
+  transition:padding-left .3s ease;position:relative;overflow:hidden;
+}
+.role-row::before{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);transition:width .3s ease}
+.role-row:hover::before{width:3px}
+.role-row:hover{padding-left:.8rem}
+.role-idx{font-family:var(--display);font-size:.8rem;font-weight:900;font-style:italic;color:#444;padding-top:.3rem}
+.role-title{font-family:var(--display);font-size:1.5rem;font-weight:900;letter-spacing:-.02em;margin-bottom:.3rem}
+.role-org{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem}
+.role-desc{font-size:.88rem;line-height:1.75;color:#777;max-width:560px}
+.role-tag{font-size:.6rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;border:1px solid #2a2a2a;color:#555;padding:.3rem .8rem;border-radius:2rem;white-space:nowrap;align-self:center;transition:border-color .2s,color .2s}
+.role-row:hover .role-tag{border-color:var(--accent);color:var(--accent)}
+
+/* SKILLS */
+.skills-wrap{display:grid;grid-template-columns:1fr 1fr;gap:5vw}
+.skill-group-title{font-size:.65rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);margin-bottom:1.5rem}
+.skill-bars{display:flex;flex-direction:column;gap:1.2rem}
+.skill-bar-label{font-size:.82rem;font-weight:500;margin-bottom:.5rem;letter-spacing:-.01em}
+.bar-track{height:2px;background:var(--line);overflow:hidden}
+.bar-fill{height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.pill-grid{display:flex;flex-wrap:wrap;gap:.5rem}
+.pill{font-size:.75rem;font-weight:400;letter-spacing:.05em;padding:.5rem 1.1rem;border:1px solid var(--line);border-radius:2rem;color:var(--ink);transition:all .2s;cursor:default}
+.pill:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.pill.accent{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* FOOTER */
+footer{padding:5rem 5vw 4rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end}
+.footer-big{font-family:var(--display);font-size:clamp(3rem,8vw,8rem);font-weight:900;font-style:italic;letter-spacing:-.04em;line-height:.9;color:var(--black)}
+.footer-big span{color:var(--accent)}
+.footer-right{display:flex;flex-direction:column;gap:2rem;align-items:flex-end}
+.footer-email{font-size:1.1rem;font-weight:500;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:.2rem;transition:color .2s,border-color .2s}
+.footer-email:hover{color:var(--accent);border-color:var(--accent)}
+.footer-nav{display:flex;gap:2rem;list-style:none}
+.footer-nav a{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);text-decoration:none;transition:color .2s}
+.footer-nav a:hover{color:var(--accent)}
+.footer-copy{font-size:.72rem;color:var(--mid);letter-spacing:.04em}
+
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s ease}
+.reveal.on{opacity:1;transform:translateY(0)}
+
+@media(max-width:800px){
+  nav{padding:1.2rem 5vw}
+  .hero-name{font-size:clamp(3.5rem,15vw,8rem)}
+  .hero-bottom{flex-direction:column;gap:2rem;align-items:flex-start}
+  .about-grid{grid-template-columns:1fr}
+  .role-row{grid-template-columns:2rem 1fr;grid-template-rows:auto auto}
+  .role-tag{grid-column:2}
+  .skills-wrap{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr}
+  .footer-right{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<nav>
+  <a href="#hero" class="nav-logo">Wajeeh.</a>
+  <ul class="nav-right">
+    <li><a href="#about">About</a></li>
+    <li><a href="#roles">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="mailto:your@email.com">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg-num">W</div>
+  <p class="hero-eyebrow">Mohamed Wajeeh K &nbsp;·&nbsp; Malappuram, Kerala</p>
+  <h1 class="hero-name">Lead.<br><em>Build.</em><br>Grow.</h1>
+  <div class="hero-bottom">
+    <p class="hero-tagline">
+      Entrepreneur & student leader operating at the intersection of <strong>technology, business, and people.</strong> Currently building Giftpedia and leading three concurrent roles.
+    </p>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <p class="sec-label reveal">01 &nbsp; About</p>
+  <h2 class="reveal">Who I <em>am</em></h2>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>I'm a final-year B.Sc Computer Science student — but the real education has happened outside the classroom. I've spent years <strong>building, coordinating, and leading</strong> at every level I could access.</p>
+      <p>Right now I'm part of the core team building <strong>Giftpedia</strong>, serving as General Secretary of my college's student union, and leading technical initiatives as CTO of IEDC — a government-backed entrepreneurship network. Three concurrent roles, one clear direction.</p>
+      <p>My next move is pursuing Business Administration at the postgraduate level. I want to sharpen the instincts I've built through doing, and eventually create ventures that matter.</p>
+      <div class="facts">
+        <div class="fact-row"><span class="fk">Based in</span><span class="fv">Malappuram, Kerala, India</span></div>
+        <div class="fact-row"><span class="fk">Degree</span><span class="fv">B.Sc Computer Science — Final Year</span></div>
+        <div class="fact-row"><span class="fk">University</span><span class="fv">University of Calicut</span></div>
+        <div class="fact-row"><span class="fk">Goal</span><span class="fv">MBA & Entrepreneurship</span></div>
+        <div class="fact-row"><span class="fk">Languages</span><span class="fv">English · Malayalam · Hindi</span></div>
+      </div>
+    </div>
+    <div class="about-numbers">
+      <div class="big-num"><span class="n">3</span><span class="nl">Active Leadership Roles</span></div>
+      <div class="big-num"><span class="n">20+</span><span class="nl">Events Managed</span></div>
+      <div class="big-num"><span class="n">21</span><span class="nl">Years Old & Building</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="roles">
+  <p class="sec-label reveal">02 &nbsp; Experience</p>
+  <h2 class="reveal">Roles &<br><em>Responsibilities</em></h2>
+  <div class="roles-list reveal">
+    <div class="role-row">
+      <span class="role-idx">01</span>
+      <div class="role-info">
+        <div class="role-title">Operations Head & Core Team</div>
+        <div class="role-org">Giftpedia</div>
+        <p class="role-desc">Involved in the overall development of Giftpedia — shaping operations, product direction, and business strategy as part of the founding team.</p>
+      </div>
+      <span class="role-tag">Current</span>
+    </div>
+    <div class="role-row">
+      <span class="role-idx">02</span>
+      <div class="role-info">
+        <div class="role-title">General Secretary</div>
+        <div class="role-org">College Students Union — SAFI Institute</div>
+        <p class="role-desc">The central point of coordination between students, faculty, and administration. Led academic and cultural events at an institutional scale.</p>
+      </div>
+      <span class="role-tag">Current</span>
+    </div>
+    <div class="role-row">
+      <span class="role-idx">03</span>
+      <div class="role-info">
+        <div class="role-title">Chief Technical Officer</div>
+        <div class="role-org">IEDC Club</div>
+        <p class="role-desc">Driving technical and entrepreneurial initiatives under Kerala's government-backed Innovation & Entrepreneurship Development Centre network.</p>
+      </div>
+      <span class="role-tag">Current</span>
+    </div>
+    <div class="role-row">
+      <span class="role-idx">04</span>
+      <div class="role-info">
+        <div class="role-title">Leaders Academy Member</div>
+        <div class="role-org">SAFI Institute of Advanced Study</div>
+        <p class="role-desc">Selected into an exclusive leadership development program focused on strategic thinking, responsibility, communication, and ethical leadership.</p>
+      </div>
+      <span class="role-tag">Programme</span>
+    </div>
+    <div class="role-row">
+      <span class="role-idx">05</span>
+      <div class="role-info">
+        <div class="role-title">Event Management Platform</div>
+        <div class="role-org">Ongoing Project</div>
+        <p class="role-desc">Building a platform for planning, coordinating, and executing college-level events — born from direct firsthand experience managing them.</p>
+      </div>
+      <span class="role-tag">Project</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <p class="sec-label reveal">03 &nbsp; Skills</p>
+  <h2 class="reveal">What I <em>bring</em></h2>
+  <div class="skills-wrap reveal">
+    <div>
+      <p class="skill-group-title">Core Competencies</p>
+      <div class="skill-bars">
+        <div class="skill-bar-item">
+          <div class="skill-bar-label">Leadership & Team Management</div>
+          <div class="bar-track"><div class="bar-fill" data-w=".95"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label">Operations Management</div>
+          <div class="bar-track"><div class="bar-fill" data-w=".9"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label">Event Planning & Execution</div>
+          <div class="bar-track"><div class="bar-fill" data-w=".92"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label">Communication & Public Speaking</div>
+          <div class="bar-track"><div class="bar-fill" data-w=".85"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label">Risk Management</div>
+          <div class="bar-track"><div class="bar-fill" data-w=".8"></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="skill-group-title" style="margin-bottom:1.2rem">Domains & Interests</p>
+      <div class="pill-grid" style="margin-bottom:2.5rem">
+        <span class="pill accent">Entrepreneurship</span>
+        <span class="pill">Business Strategy</span>
+        <span class="pill">Startups</span>
+        <span class="pill">Product Thinking</span>
+        <span class="pill">Student Leadership</span>
+        <span class="pill">Computer Science</span>
+        <span class="pill">MBA Studies</span>
+        <span class="pill">Kerala Startup Ecosystem</span>
+      </div>
+      <p class="skill-group-title">Languages</p>
+      <div class="pill-grid">
+        <span class="pill">English — Fluent</span>
+        <span class="pill">Malayalam — Fluent</span>
+        <span class="pill">Hindi — Basic</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-big reveal">Let's<br><span>connect.</span></div>
+  <div class="footer-right reveal">
+    <a href="mailto:kalathingalwajeeh@email.com" class="footer-email">kalathingalwajeeh@email.com</a>
+    <ul class="footer-nav">
+      <li><a href="#about">About</a></li>
+      <li><a href="#roles">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+    </ul>
+    <p class="footer-copy">© 2025 Mohamed Wajeeh K</p>
+  </div>
+</footer>
+
+<script>
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.role-row,.pill,.big-num').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='14px';cur.style.height='14px';ring.style.transform='translate(-50%,-50%) scale(1.5)';ring.style.opacity='.6'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='8px';cur.style.height='8px';ring.style.transform='translate(-50%,-50%) scale(1)';ring.style.opacity='.3'});
+});
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('on');
+      e.target.querySelectorAll('.bar-fill').forEach(b=>b.style.transform=`scaleX(${b.dataset.w})`);
+    }
+  });
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
